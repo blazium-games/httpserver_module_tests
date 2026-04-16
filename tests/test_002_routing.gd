@@ -1,4 +1,4 @@
-extends GutTest
+extends AutoworkTest
 
 var route_hit = false
 var route_params = {}
