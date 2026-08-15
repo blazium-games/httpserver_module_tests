@@ -1,9 +1,6 @@
-extends AutoworkTest
+﻿extends AutoworkTest
 
-func before_all():
-	pass
-
-func after_all():
+func _after_all():
 	HTTPServer.stop()
 
 func test_005_static_directory_config():
