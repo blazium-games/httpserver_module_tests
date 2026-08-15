@@ -59,6 +59,24 @@ func test_004_sse_streaming():
 		assert_true(response_data.contains("event: system_message"), "Stream event identifiers broadcast successfully via TCP pipelines exactly")
 		assert_true(response_data.contains("data: Welcome to Blazium"), "Stream array payloads formatted to standard Server-Sent Event rules conclusively")
 		
+		HTTPServer.send_sse_data(cid, "Plain Data Chunk")
+		time_passed = 0.0
+		var raw_data = ""
+		while time_passed < 2.0:
+			tcp.poll()
+			var bytes = tcp.get_available_bytes()
+			if bytes > 0:
+				var chunk = tcp.get_partial_data(bytes)
+				if chunk[0] == OK:
+					raw_data += chunk[1].get_string_from_utf8()
+				if raw_data.contains("data: Plain Data Chunk"):
+					break
+			OS.delay_msec(10)
+			time_passed += 0.01
+
+		assert_true(raw_data.contains("data: Plain Data Chunk"), "Raw SSE data emitted accurately omitting custom event signatures safely")
+
+		
 		HTTPServer.close_sse_connection(cid)
 		
 	tcp.disconnect_from_host()
