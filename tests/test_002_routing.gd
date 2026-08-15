@@ -1,13 +1,13 @@
-extends GutTest
+extends AutoworkTest
 
 var route_hit = false
 var route_params = {}
 var raw_path_hit = ""
 
-func before_all():
+func _before_all():
 	pass
 
-func after_all():
+func _after_all():
 	HTTPServer.stop()
 
 func _on_user_route(ctx: HTTPRequestContext, res: HTTPResponse):
@@ -24,10 +24,13 @@ func test_002_routing():
 	HTTPServer.register_route("GET", "/user/{id}", Callable(self, "_on_user_route"))
 	
 	var http = HTTPRequest.new()
-	add_child_autofree(http)
+	http.timeout = 5.0
+	get_tree().root.add_child(http)
+	await wait_process_frames(1)
 	http.request("http://127.0.0.1:8082/user/9942?debug=true")
 	
 	var result = await http.request_completed
+	http.queue_free()
 	
 	assert_eq(result[1], 200, "Validates route matching returns standard response HTTP 200 Ok cleanly")
 	var body = result[3].get_string_from_utf8()

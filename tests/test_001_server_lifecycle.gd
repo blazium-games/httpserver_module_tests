@@ -1,9 +1,9 @@
-extends GutTest
+extends AutoworkTest
 
-func before_all():
+func _before_all():
 	pass
 
-func after_all():
+func _after_all():
 	HTTPServer.stop()
 
 func test_001_lifecycle():

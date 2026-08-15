@@ -1,9 +1,9 @@
-extends GutTest
+extends AutoworkTest
 
-func before_all():
+func _before_all():
 	pass
 
-func after_all():
+func _after_all():
 	HTTPServer.stop()
 
 func _on_post(ctx: HTTPRequestContext, res: HTTPResponse):
@@ -19,12 +19,15 @@ func test_003_methods_and_bodies():
 	HTTPServer.register_route("POST", "/submit", Callable(self, "_on_post"))
 	
 	var http = HTTPRequest.new()
-	add_child_autofree(http)
+	http.timeout = 5.0
+	get_tree().root.add_child(http)
+	await wait_process_frames(1)
 	
 	var custom_headers = ["Content-Type: text/plain", "X-Custom-Env: Blazium"]
 	http.request("http://127.0.0.1:8083/submit", custom_headers, HTTPClient.METHOD_POST, "Blazium Engine Rules")
 	
 	var result = await http.request_completed
+	http.queue_free()
 	assert_eq(result[1], 201, "Mapped explicit HTTP Methods executing correct callback scopes exclusively correctly.")
 	
 	var body = result[3].get_string_from_utf8()
