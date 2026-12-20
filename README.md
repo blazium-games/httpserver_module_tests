@@ -1,5 +1,25 @@
 # Blazium Engine HTTP Server Module Tests
 
+<p align="center"><img src=".github/readme/card.png" width="100%" alt="HTTP Server module tests for Blazium Engine"></p>
+
+**HTTP Server:** An HTTP server inside the game or editor, with routing, JSON responses and server-sent events.
+
+Main classes: `HTTPServer`, `HTTPRequestContext`, `HTTPResponse`, `SSEConnection`.
+
+## Watch it run
+
+<a href="https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-httpserver-walkthrough.mp4"><img src=".github/readme/results.png" width="100%" alt="The HTTP Server tests running on Blazium 0.9.83"></a>
+
+Recorded on 2026-12-19 with the released Blazium 0.9.83 editor for Windows (Godot 4.8 line): **6 tests, 27 checks, none failing.** [Watch the walkthrough](https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-httpserver-walkthrough.mp4) (27 s). It shows the test files, the code of one test and the real run, with nothing typed by hand.
+
+Run the same tests yourself from this folder:
+
+```bash
+blazium --headless --path . -s run_tests.gd
+```
+
+Read more: [HTTP Server on the Blazium blog](https://blazium.app/news/http-server-module).
+
 This repository contains Autowork tests that comprehensively validate the
 functionality of the integrated C++ HTTP Server implementation within
 the [Blazium Engine](https://github.com/blazium-games/blazium).
